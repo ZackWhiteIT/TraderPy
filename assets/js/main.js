@@ -6,9 +6,8 @@
 
 // JavaScript modules
 require('jquery');
-require('font-awesome-webpack');
 require('bootstrap');
 
 // Your own code
-require('./plugins.js');
-require('./script.js');
+require('./plugins');
+require('./script');
