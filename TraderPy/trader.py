@@ -1,5 +1,5 @@
 from groupme import groupme
-import cbpro
+import requests
 import pandas as pd
 import pandas_datareader as web
 import datetime
@@ -9,7 +9,6 @@ import numpy as np
 class trader:
     def __init__(self):
         self.message_bot = groupme()
-        self.client = cbpro.PublicClient()
         self.ticker_cache = None
         self.history_cache = None
 
@@ -19,7 +18,12 @@ class trader:
     def get_ticker(self, ticker):
         self.log("I", "Getting ticker information for {}".format(ticker))
         try:
-            self.ticker_cache = self.client.get_product_ticker(ticker)
+            response = requests.get(
+                "https://api.exchange.coinbase.com/products/{}/ticker".format(ticker),
+                timeout=10,
+            )
+            response.raise_for_status()
+            self.ticker_cache = response.json()
             self.log(
                 "I", "Ticker information for {} successfully retrieved".format(ticker)
             )
